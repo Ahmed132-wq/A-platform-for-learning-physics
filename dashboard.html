@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - السفير في الفيزياء</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="css/theme.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; }
+    
+    /* Animations */
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 15px rgba(14, 165, 164, 0.3); } 50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.6); } }
+    @keyframes slide-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    
+    .float { animation: float 3s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .slide-in { animation: slide-in 0.5s ease-out forwards; }
+    
+    /* Interactive Elements */
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(14, 165, 164, 0.2); }
+    
+    .nav-link { transition: all 0.3s ease; }
+    .nav-link:hover { background: rgba(99, 102, 241, 0.1); }
+    .nav-link.active { background: linear-gradient(135deg, rgba(14, 165, 164, 0.2), rgba(139, 92, 246, 0.2)); border-right: 3px solid #0ea5a4; }
+    
+    .stat-card { position: relative; overflow: hidden; }
+    .stat-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen">
+  <div class="flex">
+    
+    <aside class="w-64 bg-slate-800/50 backdrop-blur-xl border-l border-teal-500/20 h-screen fixed top-0 right-0 z-40">
+      <div class="p-4 border-b border-teal-500/20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="relative w-12 h-12">
+            <div class="absolute inset-0 bg-gradient-to-br from-teal-500 to-blue-600 rounded-xl rotate-45 pulse-glow"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="3"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-white">السفير في الفيزياء</h1>
+            <p class="text-xs text-teal-300">منصة تعليمية</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="p-4 space-y-2">
+        <a href="dashboard.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          لوحة التحكم
+        </a>
+        <a href="lessons.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          الدروس
+        </a>
+        <a href="students.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197"/></svg>
+          الطلاب
+        </a>
+        <a href="grades.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          الدرجات
+        </a>
+        <a href="quizzes.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          الاختبارات
+        </a>
+        <a href="formulas.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          القوانين
+        </a>
+        <a href="newton-chat.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/20">
+          <span class="text-xl">🍎</span>
+          نيوتن - المساعد الذكي
+        </a>
+
+        <div class="pt-4 mt-4 border-t border-teal-500/20">
+          <a href="index.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            تسجيل الخروج
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="mr-64 flex-1 p-6 relative">
+      <div class="flex justify-between items-center mb-8 slide-in relative z-50">
+        <div>
+          <h1 class="text-2xl font-bold text-white">مرحباً، أحمد! 👋</h1>
+          <p class="text-slate-400">استمر في رحلتك لاكتشاف الفيزياء</p>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          
+          <div class="relative z-[100]">
+            <button id="notifBtn" class="relative p-2 text-slate-400 hover:text-white transition focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+              <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border border-slate-900 animate-pulse"></span>
+            </button>
+
+            <div id="notifMenu" class="absolute left-0 mt-3 w-80 bg-slate-800 border border-teal-500/30 rounded-xl shadow-2xl shadow-black hidden z-[100] overflow-hidden origin-top-left ring-1 ring-white/10">
+                <div class="p-4 border-b border-teal-500/20 flex justify-between items-center bg-slate-800">
+                    <h5 class="text-white font-bold text-sm">الإشعارات</h5>
+                    <span class="text-xs text-teal-400 bg-teal-500/10 px-2 py-1 rounded-full">3 جديدة</span>
+                </div>
+                <ul class="max-h-64 overflow-y-auto bg-slate-800">
+                    <li class="p-4 hover:bg-slate-700 cursor-pointer border-b border-white/5 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="w-2 h-2 mt-2 bg-teal-500 rounded-full shrink-0"></div>
+                            <div>
+                                <p class="text-sm text-slate-100 font-medium">تم تصحيح اختبار "قوانين الحركة"</p>
+                                <span class="text-xs text-slate-400">منذ 30 دقيقة</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="p-4 hover:bg-slate-700 cursor-pointer border-b border-white/5 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="w-2 h-2 mt-2 bg-blue-500 rounded-full shrink-0"></div>
+                            <div>
+                                <p class="text-sm text-slate-100 font-medium">درس جديد: "الطاقة الميكانيكية"</p>
+                                <span class="text-xs text-slate-400">منذ ساعتين</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="p-4 hover:bg-slate-700 cursor-pointer transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="w-2 h-2 mt-2 bg-amber-500 rounded-full shrink-0"></div>
+                            <div>
+                                <p class="text-sm text-slate-100 font-medium">تذكير: موعد تسليم الواجب غداً</p>
+                                <span class="text-xs text-slate-400">منذ 5 ساعات</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="p-2 text-center border-t border-teal-500/20 bg-slate-800">
+                    <a href="#" class="text-xs text-teal-400 hover:text-white transition-colors">عرض كل الإشعارات</a>
+                </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-4 py-2 border border-teal-500/20">
+            <div class="w-10 h-10 bg-gradient-to-br from-teal-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-bold">أ</div>
+            <div>
+              <p class="text-white font-medium text-sm">أحمد محمد</p>
+              <p class="text-xs text-teal-300">الصف الثاني ثانوي</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 relative z-0">
+        <div class="stat-card card-hover bg-gradient-to-br from-blue-600/20 to-blue-800/20 border border-blue-500/30 rounded-2xl p-6" style="animation-delay: 0.1s;">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-blue-300 text-sm">الدروس المكتملة</p>
+              <p class="text-3xl font-bold text-white mt-1">12</p>
+              <p class="text-xs text-blue-400 mt-1">من 20 درس</p>
+            </div>
+            <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"/></svg>
+            </div>
+          </div>
+          <div class="mt-4 bg-blue-900/30 rounded-full h-2">
+            <div class="bg-blue-500 h-2 rounded-full" style="width: 60%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card card-hover bg-gradient-to-br from-green-600/20 to-green-800/20 border border-green-500/30 rounded-2xl p-6" style="animation-delay: 0.2s;">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-green-300 text-sm">متوسط الدرجات</p>
+              <p class="text-3xl font-bold text-white mt-1">87%</p>
+              <p class="text-xs text-green-400 mt-1">ممتاز!</p>
+            </div>
+            <div class="w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card card-hover bg-gradient-to-br from-blue-600/20 to-blue-800/20 border border-blue-500/30 rounded-2xl p-6" style="animation-delay: 0.3s;">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-blue-300 text-sm">الاختبارات</p>
+              <p class="text-3xl font-bold text-white mt-1">8</p>
+              <p class="text-xs text-blue-400 mt-1">اختبار مكتمل</p>
+            </div>
+            <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card card-hover bg-gradient-to-br from-orange-600/20 to-orange-800/20 border border-orange-500/30 rounded-2xl p-6" style="animation-delay: 0.4s;">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-orange-300 text-sm">ساعات الدراسة</p>
+              <p class="text-3xl font-bold text-white mt-1">24</p>
+              <p class="text-xs text-orange-400 mt-1">هذا الشهر</p>
+            </div>
+            <div class="w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 relative z-0">
+        <div class="bg-slate-800/50 backdrop-blur border border-teal-500/20 rounded-2xl p-6">
+          <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span class="text-2xl">📚</span> أكمل دراستك
+          </h2>
+          <div class="space-y-4">
+            <a href="#" class="block card-hover bg-slate-700/30 rounded-xl p-4 border border-slate-600/30">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-2xl">⚡</div>
+                <div class="flex-1">
+                  <h3 class="font-medium text-white">الكهرباء الساكنة</h3>
+                  <p class="text-sm text-slate-400">الفصل الثالث - الدرس 2</p>
+                  <div class="mt-2 bg-slate-600/30 rounded-full h-1.5">
+                    <div class="bg-blue-500 h-1.5 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+                <span class="text-blue-400 text-sm">75%</span>
+              </div>
+            </a>
+            <a href="#" class="block card-hover bg-slate-700/30 rounded-xl p-4 border border-slate-600/30">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl">🔥</div>
+                <div class="flex-1">
+                  <h3 class="font-medium text-white">الديناميكا الحرارية</h3>
+                  <p class="text-sm text-slate-400">الفصل الرابع - الدرس 1</p>
+                  <div class="mt-2 bg-slate-600/30 rounded-full h-1.5">
+                    <div class="bg-red-500 h-1.5 rounded-full" style="width: 30%"></div>
+                  </div>
+                </div>
+                <span class="text-red-400 text-sm">30%</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/50 backdrop-blur border border-teal-500/20 rounded-2xl p-6">
+          <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span class="text-2xl">📝</span> الاختبارات القادمة
+          </h2>
+          <div class="space-y-4">
+            <div class="card-hover bg-gradient-to-r from-teal-600/20 to-blue-600/20 rounded-xl p-4 border border-teal-500/30">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium text-white">اختبار قوانين نيوتن</h3>
+                  <p class="text-sm text-teal-300">غداً - 10:00 صباحاً</p>
+                </div>
+                <button class="px-4 py-2 bg-teal-500 text-white rounded-lg text-sm hover:bg-teal-600 transition">
+                  ابدأ الآن
+                </button>
+              </div>
+            </div>
+            <div class="card-hover bg-slate-700/30 rounded-xl p-4 border border-slate-600/30">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium text-white">اختبار الموجات</h3>
+                  <p class="text-sm text-slate-400">بعد 3 أيام</p>
+                </div>
+                <span class="px-3 py-1 bg-slate-600/50 text-slate-300 rounded-lg text-sm">قريباً</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/50 backdrop-blur border border-teal-500/20 rounded-2xl p-6">
+          <h2 class="text-lg font-bold text-white mb-4">إجراءات سريعة</h2>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="lessons.html" class="card-hover flex flex-col items-center gap-2 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30">
+              <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <span class="text-white text-sm">شاهد درس</span>
+            </a>
+            <a href="quizzes.html" class="card-hover flex flex-col items-center gap-2 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30">
+              <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <span class="text-white text-sm">حل اختبار</span>
+            </a>
+            <a href="formulas.html" class="card-hover flex flex-col items-center gap-2 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30">
+              <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="text-white text-sm">القوانين</span>
+            </a>
+            <a href="grades.html" class="card-hover flex flex-col items-center gap-2 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30">
+              <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <span class="text-white text-sm">درجاتي</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-teal-600/20 to-blue-600/20 backdrop-blur border border-teal-500/30 rounded-2xl p-6">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">💡</div>
+            <div>
+              <p class="text-white text-lg italic">"الخيال أهم من المعرفة. المعرفة محدودة، أما الخيال فيحيط بالعالم."</p>
+              <p class="text-teal-300 mt-2">- ألبرت أينشتاين</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <button id="themeToggle" onclick="Theme.toggle()" title="تبديل الوضع">☀️</button>
+  
+  <script src="config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script>
+    // حماية الصفحة والتأكد من وجود المصادقة
+    if (typeof Auth !== 'undefined') {
+        Auth.requireAuth(['teacher', 'assistant', 'student']);
+        
+        // تحديث اسم المستخدم
+        const session = Auth.getSession();
+        if (session) {
+            const welcomeHeader = document.querySelector('h1.text-2xl');
+            if(welcomeHeader) welcomeHeader.innerHTML = `مرحباً، ${session.name}! 👋`;
+            
+            const avatar = document.querySelector('.w-10.h-10.bg-gradient-to-br');
+            if(avatar) avatar.textContent = session.name.charAt(0);
+            
+            const userName = document.querySelector('.text-white.font-medium.text-sm');
+            if(userName) userName.textContent = session.name;
+        }
+        
+        // تسجيل الخروج
+        const logoutBtn = document.querySelector('a[href="index.html"].text-red-400');
+        if(logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                Auth.logout();
+                window.location.href = 'index.html';
+            });
+        }
+    }
+
+    // --- منطق زر الإشعارات ---
+    const notifBtn = document.getElementById('notifBtn');
+    const notifMenu = document.getElementById('notifMenu');
+
+    if(notifBtn && notifMenu) {
+        // فتح وإغلاق القائمة
+        notifBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            notifMenu.classList.toggle('hidden');
+        });
+
+        // إغلاق القائمة عند النقر في أي مكان آخر
+        document.addEventListener('click', (e) => {
+            if (!notifBtn.contains(e.target) && !notifMenu.contains(e.target)) {
+                notifMenu.classList.add('hidden');
+            }
+        });
+    }
+  </script>
+</body>
+</html>

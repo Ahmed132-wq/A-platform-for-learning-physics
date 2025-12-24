@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الاختبارات - السفير في الفيزياء</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="css/theme.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; }
+    .card-hover { transition: all 0.3s; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(99,102,241,0.2); }
+    .nav-link { transition: all 0.3s; }
+    .nav-link:hover { background: rgba(99,102,241,0.1); }
+    .nav-link.active { background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2)); border-right: 3px solid #0ea5a4; }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen">
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-800/50 border-l border-teal-500/20 h-screen fixed">
+      <div class="p-4 border-b border-teal-500/20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-teal-500 to-blue-600 rounded-xl flex items-center justify-center">
+            <span class="text-2xl">⚛️</span>
+          </div>
+          <div>
+            <h1 class="font-bold text-white">السفير في الفيزياء</h1>
+            <p class="text-xs text-teal-300">منصة تعليمية</p>
+          </div>
+        </a>
+      </div>
+      <nav class="p-4 space-y-2" id="sidebarNav">
+        <!-- سيتم تحميل القائمة ديناميكياً -->
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="mr-64 flex-1 p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-white">📋 الاختبارات</h1>
+        <button id="createQuizBtn" onclick="showCreateModal()" class="hidden px-4 py-2 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl hover:shadow-lg transition">+ إنشاء اختبار</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-slate-800/50 border border-teal-500/20 rounded-xl p-4">
+          <p class="text-slate-400 text-sm">إجمالي الاختبارات</p>
+          <p class="text-2xl font-bold text-white" id="totalQuizzes">0</p>
+        </div>
+        <div class="bg-slate-800/50 border border-green-500/20 rounded-xl p-4">
+          <p class="text-slate-400 text-sm">اختبارات قصيرة</p>
+          <p class="text-2xl font-bold text-green-400" id="shortQuizzes">0</p>
+        </div>
+        <div class="bg-slate-800/50 border border-amber-500/20 rounded-xl p-4">
+          <p class="text-slate-400 text-sm">اختبارات نصفية</p>
+          <p class="text-2xl font-bold text-amber-400" id="midQuizzes">0</p>
+        </div>
+        <div class="bg-slate-800/50 border border-red-500/20 rounded-xl p-4">
+          <p class="text-slate-400 text-sm">اختبارات نهائية</p>
+          <p class="text-2xl font-bold text-red-400" id="finalQuizzes">0</p>
+        </div>
+      </div>
+
+      <!-- Quizzes List -->
+      <div class="bg-slate-800/50 border border-teal-500/20 rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-white">قائمة الاختبارات</h2>
+          <select id="filterType" onchange="loadQuizzes()" class="bg-slate-700 text-white rounded-lg px-3 py-2 text-sm border border-slate-600">
+            <option value="all">جميع الأنواع</option>
+            <option value="quiz">اختبار قصير</option>
+            <option value="midterm">نصفي</option>
+            <option value="final">نهائي</option>
+          </select>
+        </div>
+        <div id="quizzesList" class="space-y-4"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Quiz Modal -->
+  <div id="createModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-2xl p-6 w-full max-w-lg mx-4 border border-teal-500/30">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-white">إنشاء اختبار جديد</h3>
+        <button onclick="hideCreateModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <form id="quizForm" onsubmit="saveQuiz(event)" class="space-y-4">
+        <div>
+          <label class="block text-slate-300 mb-1 text-sm">عنوان الاختبار</label>
+          <input type="text" id="quizTitle" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600 focus:border-teal-500 outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-300 mb-1 text-sm">الفصل</label>
+            <select id="quizChapter" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600"></select>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1 text-sm">نوع الاختبار</label>
+            <select id="quizType" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+              <option value="quiz">اختبار قصير</option>
+              <option value="midterm">نصفي</option>
+              <option value="final">نهائي</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-300 mb-1 text-sm">الدرجة الكاملة</label>
+            <input type="number" id="quizMaxScore" value="10" min="1" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1 text-sm">المدة (دقيقة)</label>
+            <input type="number" id="quizDuration" value="15" min="5" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition">حفظ الاختبار</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Questions Modal -->
+  <div id="questionsModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 overflow-y-auto">
+    <div class="bg-slate-800 rounded-2xl p-6 w-full max-w-2xl mx-4 my-8 border border-teal-500/30">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-white" id="questionsTitle">أسئلة الاختبار</h3>
+        <button onclick="hideQuestionsModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <div id="questionsList" class="space-y-4 mb-4 max-h-64 overflow-y-auto"></div>
+      <div class="border-t border-slate-700 pt-4">
+        <h4 class="text-white font-medium mb-3">إضافة سؤال جديد</h4>
+        <form id="questionForm" onsubmit="addQuestion(event)" class="space-y-3">
+          <input type="hidden" id="currentQuizId">
+          <input type="text" id="questionText" placeholder="نص السؤال" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" id="option1" placeholder="الخيار الأول" required class="bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+            <input type="text" id="option2" placeholder="الخيار الثاني" required class="bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+            <input type="text" id="option3" placeholder="الخيار الثالث" required class="bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+            <input type="text" id="option4" placeholder="الخيار الرابع" required class="bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+          </div>
+          <select id="correctAnswer" required class="w-full bg-slate-700 text-white rounded-lg px-4 py-2 border border-slate-600">
+            <option value="">اختر الإجابة الصحيحة</option>
+            <option value="0">الخيار الأول</option>
+            <option value="1">الخيار الثاني</option>
+            <option value="2">الخيار الثالث</option>
+            <option value="3">الخيار الرابع</option>
+          </select>
+          <button type="submit" class="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">+ إضافة السؤال</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Take Quiz Modal -->
+  <div id="takeQuizModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 overflow-y-auto">
+    <div class="bg-slate-800 rounded-2xl p-6 w-full max-w-2xl mx-4 my-8 border border-teal-500/30">
+      <div class="flex justify-between items-center mb-4">
+        <div>
+          <h3 class="text-xl font-bold text-white" id="takeQuizTitle">الاختبار</h3>
+          <p class="text-slate-400 text-sm">الوقت المتبقي: <span id="timerDisplay" class="text-amber-400 font-bold">00:00</span></p>
+        </div>
+        <button onclick="endQuiz()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">إنهاء</button>
+      </div>
+      <div id="quizQuestions" class="space-y-6"></div>
+      <button onclick="submitQuiz()" class="w-full mt-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-bold hover:shadow-lg transition">تسليم الاختبار</button>
+    </div>
+  </div>
+
+  <!-- Results Modal -->
+  <div id="resultsModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-2xl p-8 w-full max-w-md mx-4 border border-teal-500/30 text-center">
+      <div id="resultIcon" class="text-6xl mb-4">🎉</div>
+      <h3 class="text-2xl font-bold text-white mb-2">نتيجة الاختبار</h3>
+      <p class="text-4xl font-bold text-teal-400 mb-2" id="resultScore">0/0</p>
+      <p class="text-slate-400 mb-6" id="resultPercent">0%</p>
+      <button onclick="hideResultsModal()" class="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 transition">إغلاق</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    // حماية الصفحة
+    Auth.requireAuth(['teacher', 'assistant', 'student']);
+    
+    const session = Auth.getSession();
+    const isTeacher = session && (session.role === 'teacher' || session.role === 'assistant');
+
+    // تحميل القائمة الجانبية
+    function loadSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      if (isTeacher) {
+        nav.innerHTML = `
+          <a href="admin.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>🏠</span> الرئيسية</a>
+          <a href="students.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>👨‍🎓</span> الطلاب</a>
+          <a href="lessons.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>📚</span> الدروس</a>
+          <a href="quizzes.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl text-white"><span>📋</span> الاختبارات</a>
+          <a href="grades.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>📝</span> الدرجات</a>
+          <a href="attendance.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>✅</span> الحضور</a>
+          <a href="newton-chat.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-amber-300"><span>🍎</span> نيوتن AI</a>
+          <div class="border-t border-slate-700 my-4"></div>
+          <a href="#" onclick="Auth.logout();window.location.href='index.html';" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-red-400"><span>🚪</span> خروج</a>`;
+      } else {
+        nav.innerHTML = `
+          <a href="dashboard.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>🏠</span> لوحة التحكم</a>
+          <a href="lessons.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>📚</span> الدروس</a>
+          <a href="quizzes.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl text-white"><span>📋</span> الاختبارات</a>
+          <a href="grades.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>📝</span> درجاتي</a>
+          <a href="formulas.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300"><span>📐</span> القوانين</a>
+          <a href="newton-chat.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-amber-300"><span>🍎</span> نيوتن AI</a>
+          <div class="border-t border-slate-700 my-4"></div>
+          <a href="#" onclick="Auth.logout();window.location.href='index.html';" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-red-400"><span>🚪</span> خروج</a>`;
+      }
+    }
+    loadSidebar();
+    
+    // إظهار زر إنشاء الاختبار للمعلم فقط
+    if (isTeacher) {
+      document.getElementById('createQuizBtn').classList.remove('hidden');
+    }
+
+    let quizTimer = null, currentQuizData = null, userAnswers = {};
+
+    function loadQuizzes() {
+      const quizzes = DB.getQuizzes(), chapters = DB.getChapters();
+      const filter = document.getElementById('filterType').value;
+      const filtered = filter === 'all' ? quizzes : quizzes.filter(q => q.type === filter);
+      
+      document.getElementById('totalQuizzes').textContent = quizzes.length;
+      document.getElementById('shortQuizzes').textContent = quizzes.filter(q => q.type === 'quiz').length;
+      document.getElementById('midQuizzes').textContent = quizzes.filter(q => q.type === 'midterm').length;
+      document.getElementById('finalQuizzes').textContent = quizzes.filter(q => q.type === 'final').length;
+
+      const typeLabels = { quiz: 'قصير', midterm: 'نصفي', final: 'نهائي' };
+      const typeColors = { quiz: 'green', midterm: 'amber', final: 'red' };
+
+      document.getElementById('quizzesList').innerHTML = filtered.length === 0 
+        ? '<p class="text-slate-400 text-center py-8">لا توجد اختبارات</p>'
+        : filtered.map(q => {
+          const chapter = chapters.find(c => c.id === q.chapterId);
+          const questions = DB.load('quiz_questions_' + q.id, []);
+          return `<div class="bg-slate-700/30 rounded-xl p-4 border border-slate-600/30 card-hover">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-${typeColors[q.type]}-500/20 rounded-xl flex items-center justify-center">
+                  <span class="text-2xl">${q.type === 'quiz' ? '📝' : q.type === 'midterm' ? '📋' : '📊'}</span>
+                </div>
+                <div>
+                  <h3 class="font-medium text-white">${q.title}</h3>
+                  <p class="text-sm text-slate-400">${chapter?.name || 'غير محدد'} • ${typeLabels[q.type]} • ${q.maxScore} درجة • ${q.duration} دقيقة</p>
+                  <p class="text-xs text-slate-500">${questions.length} سؤال</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                ${isTeacher ? `
+                  <button onclick="manageQuestions('${q.id}')" class="px-3 py-2 bg-teal-600/20 text-teal-400 rounded-lg hover:bg-teal-600/30 text-sm">الأسئلة</button>
+                  <button onclick="startQuiz('${q.id}')" class="px-3 py-2 bg-blue-600/20 text-blue-400 rounded-lg hover:bg-blue-600/30 text-sm" ${questions.length === 0 ? 'disabled title="أضف أسئلة أولاً"' : ''}>معاينة</button>
+                  <button onclick="deleteQuiz('${q.id}')" class="px-3 py-2 bg-red-600/20 text-red-400 rounded-lg hover:bg-red-600/30 text-sm">حذف</button>
+                ` : `
+                  <button onclick="startQuiz('${q.id}')" class="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:shadow-lg transition text-sm font-medium" ${questions.length === 0 ? 'disabled title="الاختبار غير متاح حالياً"' : ''}>🚀 ابدأ الاختبار</button>
+                `}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+    }
+
+    function loadChapters() {
+      document.getElementById('quizChapter').innerHTML = DB.getChapters().map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+    }
+
+    function showCreateModal() { loadChapters(); document.getElementById('createModal').classList.remove('hidden'); document.getElementById('createModal').classList.add('flex'); }
+    function hideCreateModal() { document.getElementById('createModal').classList.add('hidden'); document.getElementById('createModal').classList.remove('flex'); document.getElementById('quizForm').reset(); }
+
+    function saveQuiz(e) {
+      e.preventDefault();
+      DB.addQuiz({ title: document.getElementById('quizTitle').value, chapterId: document.getElementById('quizChapter').value, type: document.getElementById('quizType').value, maxScore: parseInt(document.getElementById('quizMaxScore').value), duration: parseInt(document.getElementById('quizDuration').value) });
+      hideCreateModal(); loadQuizzes();
+    }
+
+    function deleteQuiz(id) {
+      if (confirm('هل تريد حذف هذا الاختبار؟')) {
+        DB.save('quizzes', DB.getQuizzes().filter(q => q.id !== id));
+        localStorage.removeItem('physics_quiz_questions_' + id);
+        loadQuizzes();
+      }
+    }
+
+    function manageQuestions(quizId) {
+      const quiz = DB.getQuizzes().find(q => q.id === quizId);
+      document.getElementById('questionsTitle').textContent = 'أسئلة: ' + quiz.title;
+      document.getElementById('currentQuizId').value = quizId;
+      loadQuestionsList(quizId);
+      document.getElementById('questionsModal').classList.remove('hidden');
+      document.getElementById('questionsModal').classList.add('flex');
+    }
+
+    function hideQuestionsModal() { document.getElementById('questionsModal').classList.add('hidden'); document.getElementById('questionsModal').classList.remove('flex'); document.getElementById('questionForm').reset(); loadQuizzes(); }
+
+    function loadQuestionsList(quizId) {
+      const questions = DB.load('quiz_questions_' + quizId, []);
+      document.getElementById('questionsList').innerHTML = questions.length === 0
+        ? '<p class="text-slate-400 text-center py-4">لا توجد أسئلة بعد</p>'
+        : questions.map((q, i) => `<div class="bg-slate-700/50 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-2">
+              <p class="text-white font-medium">${i + 1}. ${q.text}</p>
+              <button onclick="deleteQuestion('${quizId}', ${i})" class="text-red-400 hover:text-red-300">🗑️</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              ${q.options.map((opt, j) => `<div class="px-3 py-2 rounded ${j === q.correct ? 'bg-green-600/30 text-green-300' : 'bg-slate-600/30 text-slate-400'}">${opt} ${j === q.correct ? '✓' : ''}</div>`).join('')}
+            </div>
+          </div>`).join('');
+    }
+
+    function addQuestion(e) {
+      e.preventDefault();
+      const quizId = document.getElementById('currentQuizId').value;
+      const questions = DB.load('quiz_questions_' + quizId, []);
+      questions.push({ text: document.getElementById('questionText').value, options: [document.getElementById('option1').value, document.getElementById('option2').value, document.getElementById('option3').value, document.getElementById('option4').value], correct: parseInt(document.getElementById('correctAnswer').value) });
+      DB.save('quiz_questions_' + quizId, questions);
+      document.getElementById('questionForm').reset();
+      loadQuestionsList(quizId);
+    }
+
+    function deleteQuestion(quizId, index) {
+      const questions = DB.load('quiz_questions_' + quizId, []);
+      questions.splice(index, 1);
+      DB.save('quiz_questions_' + quizId, questions);
+      loadQuestionsList(quizId);
+    }
+
+    function startQuiz(quizId) {
+      const quiz = DB.getQuizzes().find(q => q.id === quizId);
+      const questions = DB.load('quiz_questions_' + quizId, []);
+      if (questions.length === 0) { alert('لا توجد أسئلة في هذا الاختبار'); return; }
+      currentQuizData = { quiz, questions }; userAnswers = {};
+      
+      document.getElementById('takeQuizTitle').textContent = quiz.title;
+      document.getElementById('quizQuestions').innerHTML = questions.map((q, i) => `<div class="bg-slate-700/30 rounded-xl p-4">
+        <p class="text-white font-medium mb-3">${i + 1}. ${q.text}</p>
+        <div class="space-y-2">${q.options.map((opt, j) => `<label class="flex items-center gap-3 p-3 bg-slate-600/30 rounded-lg cursor-pointer hover:bg-slate-600/50 transition">
+          <input type="radio" name="q${i}" value="${j}" onchange="userAnswers[${i}]=${j}" class="w-4 h-4 accent-teal-500">
+          <span class="text-slate-300">${opt}</span>
+        </label>`).join('')}</div>
+      </div>`).join('');
+
+      let timeLeft = quiz.duration * 60;
+      updateTimer(timeLeft);
+      quizTimer = setInterval(() => { timeLeft--; updateTimer(timeLeft); if (timeLeft <= 0) submitQuiz(); }, 1000);
+      document.getElementById('takeQuizModal').classList.remove('hidden');
+      document.getElementById('takeQuizModal').classList.add('flex');
+    }
+
+    function updateTimer(seconds) {
+      const mins = Math.floor(seconds / 60), secs = seconds % 60;
+      document.getElementById('timerDisplay').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function endQuiz() { if (confirm('هل تريد إنهاء الاختبار؟')) { clearInterval(quizTimer); document.getElementById('takeQuizModal').classList.add('hidden'); document.getElementById('takeQuizModal').classList.remove('flex'); } }
+
+    function submitQuiz() {
+      clearInterval(quizTimer);
+      let correct = 0;
+      currentQuizData.questions.forEach((q, i) => { if (userAnswers[i] === q.correct) correct++; });
+      const total = currentQuizData.questions.length;
+      const percent = Math.round((correct / total) * 100);
+      const score = Math.round((correct / total) * currentQuizData.quiz.maxScore);
+
+      document.getElementById('resultScore').textContent = `${score}/${currentQuizData.quiz.maxScore}`;
+      document.getElementById('resultPercent').textContent = `${percent}% (${correct}/${total} إجابة صحيحة)`;
+      document.getElementById('resultIcon').textContent = percent >= 80 ? '🎉' : percent >= 60 ? '👍' : '💪';
+
+      document.getElementById('takeQuizModal').classList.add('hidden');
+      document.getElementById('takeQuizModal').classList.remove('flex');
+      document.getElementById('resultsModal').classList.remove('hidden');
+      document.getElementById('resultsModal').classList.add('flex');
+    }
+
+    function hideResultsModal() { document.getElementById('resultsModal').classList.add('hidden'); document.getElementById('resultsModal').classList.remove('flex'); }
+
+    loadQuizzes();
+  </script>
+
+  <!-- Theme Toggle Button -->
+  <button id="themeToggle" onclick="Theme.toggle()" title="تبديل الوضع">☀️</button>
+  <script src="js/theme.js"></script>
+</body>
+</html>
